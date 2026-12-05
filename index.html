@@ -508,7 +508,7 @@ h3 .title-pt{display:block;font-size:.875rem;font-family:var(--body)}
 </style>
 </head>
 <body>
-<script>window.TT_BUILD="mwcv630q";
+<script>window.TT_BUILD="mxaspmsg";
 // If anything fails while starting, show a message instead of a blank page.
 window.addEventListener("error",function(e){ if(window.__ttStarted) return; var g=document.getElementById("gateBody"); if(g) g.innerHTML='<div class="panel gate-card"><h2>Não foi possível abrir o TalKTome</h2><p>Atualize o navegador ou abra o link no Google Chrome. Se continuar, feche e abra de novo.</p><p class="hint">'+String(e.message||"").slice(0,140)+'</p></div>'; });
 </script>
@@ -519,6 +519,7 @@ window.addEventListener("error",function(e){ if(window.__ttStarted) return; var 
   <div class="rail-mark"><div class="mark"><i></i></div></div>
   <button class="nav-i" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Início</span></button>
   <button class="nav-i" data-view="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Aulas</span></button>
+  <button class="nav-i" data-view="meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg><span>Reunião</span></button>
   <button class="nav-i" data-view="convos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5Z"/><path d="M9 16v1h7l4 3V9h-3"/></svg><span>Conversas</span></button>
   <button class="nav-i" data-view="materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3V7Z"/></svg><span>Materiais</span></button>
   <button class="nav-i" data-view="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Glossário</span></button>
@@ -594,6 +595,11 @@ window.addEventListener("error",function(e){ if(window.__ttStarted) return; var 
       <div class="gen"><label class="sr-only" for="genFocus">Foco dos novos estudos</label><input type="text" id="genFocus" placeholder="Foco opcional: negociar prazos com cliente"><button class="btn gold" id="genBtn">Gerar novos estudos</button></div>
       <div id="genStatus" aria-live="polite"></div>
     </div>
+  </section>
+
+  <section class="view" id="v-meeting" aria-labelledby="h-meeting" hidden>
+    <div class="view-head"><h1 id="h-meeting">Sala de reunião</h1><p class="muted">Simule uma call de trabalho por vídeo com até 5 pessoas. Elas falam, perguntam e reagem ao que você diz.</p></div>
+    <div id="meetSetup" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
   <section class="view" id="v-convos" aria-labelledby="h-convos" hidden>
@@ -684,6 +690,7 @@ window.addEventListener("error",function(e){ if(window.__ttStarted) return; var 
   <div class="sheet">
     <div class="sheet-head"><h2 id="moreTtl">Mais</h2><button class="btn ghost" id="moreClose">Fechar</button></div>
     <div class="apps">
+      <button class="app" data-view="meeting"><span class="app-ic t-pnk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>Sala de reunião</button>
       <button class="app" data-view="convos"><span class="app-ic t-cya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5Z"/><path d="M9 16v1h7l4 3V9h-3"/></svg></span>Conversas</button>
       <button class="app" data-view="glossary"><span class="app-ic t-vio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Glossário</button>
       <button class="app" data-view="progress"><span class="app-ic t-grn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Progresso</button>
@@ -1574,12 +1581,13 @@ function convoReport(c,g){
    ${sec("Vocabulário", fb.vocabulary, v=>`<li><div class="body"><span class="strike">${esc(v.you_used)}</span> → <span class="better">${esc(v.better)}</span><br><span class="muted">${esc(v.why_pt)}</span></div>${say(v.better)}</li>`)}
    ${sec("Como dizer melhor", fb.corrections, x=>`<li><div class="body"><span class="strike">${esc(x.you)}</span><br><span class="better">${esc(x.better)}</span><br><span class="muted">${esc(x.why_pt)}</span></div>${say(x.better)}</li>`)}
    ${(fb.phrases||[]).length?`<h3>Leve para a próxima conversa</h3><div class="phrases">${fb.phrases.map(p=>`<div class="phrase"><span>${esc(p)}</span>${say(p)}</div>`).join("")}</div>`:""}
-   ${(fb.transcript||[]).length?`<h3>Transcrição da conversa</h3><div class="tx"><div class="tx-row tx-head"><span>Quem</span><span>${esc((LANGS[c.lang]||L()).label)}</span><span>Português</span></div>${fb.transcript.map(l=>{ const you=/you|student|voc/i.test(l.speaker); return `<div class="tx-row ${you?"you":""}"><span class="sp">${you?"Você":esc(c.persona||"Alex")}</span><span>${esc(l.en)}</span><span class="pt">${esc(l.pt)}</span></div>`; }).join("")}</div>`:""}
-   <div class="row"><button class="btn primary" onclick="startCall('${c.mode==="free"?"free":"dialogue"}')">${ICON.mic}Nova conversa</button><button class="btn ghost" onclick="closeCall()">Voltar ao painel</button></div>
+   ${(fb.transcript||[]).length?`<h3>Transcrição da conversa</h3><div class="tx"><div class="tx-row tx-head"><span>Quem</span><span>${esc((LANGS[c.lang]||L()).label)}</span><span>Português</span></div>${fb.transcript.map(l=>{ const you=/you|student|voc/i.test(l.speaker); return `<div class="tx-row ${you?"you":""}"><span class="sp">${you?"Você":esc(c.mode==="meeting"?l.speaker:(c.persona||"Alex"))}</span><span>${esc(l.en)}</span><span class="pt">${esc(l.pt)}</span></div>`; }).join("")}</div>`:""}
+   ${c.mode==="meeting"?`<div class="row"><button class="btn primary" onclick="meetClose();showView('meeting')">Nova reunião</button><button class="btn ghost" onclick="meetClose()">Sair da sala</button></div>`:`<div class="row"><button class="btn primary" onclick="startCall('${c.mode==="free"?"free":"dialogue"}')">${ICON.mic}Nova conversa</button><button class="btn ghost" onclick="closeCall()">Voltar ao painel</button></div>`}
   </div>`;
 }
 function reviewConvo(id){
   const c=(D().convos||[]).find(x=>x.id===id); if(!c) return;
+  if(c.mode==="meeting") return meetReview(id);
   Call.active=false; $("#callEyebrow").textContent=c.mode==="free"?"Conversa livre":"Diálogo"; $("#callScene").textContent=c.theme;
   $("#caps").hidden=true; $("#dict").hidden=true; $("#callActions").hidden=true; $("#callHint").hidden=true;
   callState("idle","Conversa salva"); $("#callResult").innerHTML=convoReport(c,null); bindSpeak($("#callResult"));
@@ -1587,7 +1595,7 @@ function reviewConvo(id){
 }
 function renderConvos(){
   const list=D().convos||[];
-  $("#convos").innerHTML = list.length ? list.map(c=>`<button class="convo" data-id="${c.id}"><span><b>${esc(c.theme)}</b><br><span class="meta">${c.mode==="free"?"Conversa livre":"Diálogo"}${c.persona?` com ${esc(c.persona)}`:""} · ${new Date(c.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${c.mins} min · ${(c.fb.transcript||[]).length} falas</span></span><span class="sc">${c.score}</span></button>`).join("")
+  $("#convos").innerHTML = list.length ? list.map(c=>`<button class="convo" data-id="${c.id}"><span><b>${esc(c.theme)}</b><br><span class="meta">${c.mode==="meeting"?`Reunião · ${(c.people||[]).length} participantes`:(c.mode==="free"?"Conversa livre":"Diálogo")+(c.persona?` com ${esc(c.persona)}`:"")} · ${new Date(c.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${c.mins} min · ${(c.fb.transcript||[]).length} falas</span></span><span class="sc">${c.score}</span></button>`).join("")
     : `<div class="empty"><p>Nenhuma conversa ainda. Clique em "Conversar agora" ou no orb: a persona começa a falar e você responde por voz.</p></div>`;
   $("#convos").querySelectorAll(".convo").forEach(b=>b.onclick=()=>reviewConvo(b.dataset.id));
 }
@@ -1693,7 +1701,7 @@ setInterval(()=>{ if(active && document.visibilityState==="visible"){ const r=da
   if(r.secs%60===0){ renderMission(); Store.save(); if(r.secs===MINS_GOAL()*60) toast(`${MINS_GOAL()} minutos: meta de hoje atingida. Pode encerrar.`); } } },1000);
 
 /* ---------------- Navigation (screens) ---------------- */
-const VIEWS=["home","lessons","convos","materials","glossary","progress","settings","generate"];
+const VIEWS=["home","lessons","meeting","convos","materials","glossary","progress","settings","generate"];
 let VIEW="home";
 function showView(v, opts={}){
   if(!VIEWS.includes(v)) v="home";
@@ -1703,6 +1711,7 @@ function showView(v, opts={}){
   closeMore();
   if(v==="home") Orb.size();
   if(v==="settings" && window.renderSettingsView) renderSettingsView();
+  if(v==="meeting" && window.renderMeetSetup) renderMeetSetup();
   if(!opts.keepScroll) window.scrollTo({top:0});
   if(location.hash.slice(1)!==v && !opts.fromHash) history.pushState(null,"","#"+v);
   if(opts.anchor){ const el=$("#"+opts.anchor); if(el){ el.scrollIntoView({block: el.offsetHeight>innerHeight*.6 ? "start" : "center"}); if(el.matches("input,textarea,button")) el.focus({preventScroll:true}); } }
@@ -1831,6 +1840,8 @@ async function startApp(){
 .gate-brand b{font-family:var(--display);font-size:1.4rem;letter-spacing:.04em}
 .gate-brand small{display:block;color:var(--muted);font-size:0.8125rem}
 .gate-card{padding:20px;display:flex;flex-direction:column;gap:14px}
+.g-btn{justify-content:center;background:#fff;color:#1f1f1f;border-color:#dadce0;min-height:48px;font-weight:600}.g-btn:hover{background:#f3f4f6}
+.or-sep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}.or-sep::before,.or-sep::after{content:"";flex:1;height:1px;background:var(--line-2)}
 .gate-card h2{font-size:1.3rem}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.82rem;color:var(--muted)}
@@ -1998,6 +2009,7 @@ function viewAuth(mode="login", note=""){
     <h2>${T}</h2>
     ${mode==="login"?`<p class="muted">Seu curso de idioma focado no seu trabalho. Entre agora.</p>`:""}
     ${mode==="signup"?`<p class="muted">Crie sua conta. Depois você coloca sua chave da API e a TalKTome monta seu curso a partir do seu currículo.</p>`:""}
+    ${mode==="login"||mode==="signup"?`<button class="btn g-btn" type="button" id="aGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><div class="or-sep"><span>ou com e-mail</span></div>`:""}
     ${mode==="signup"?`<div class="field"><label for="aName">Nome</label><input id="aName" type="text" autocomplete="name" required></div>`:""}
     ${mode!=="reset"?`<div class="field"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" inputmode="email" required></div>`:""}
     ${mode!=="forgot"?`<div class="field"><label for="aPass">${mode==="reset"?"Nova senha":"Senha"}</label><input id="aPass" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}" minlength="6" required></div>`:""}
@@ -2008,6 +2020,10 @@ function viewAuth(mode="login", note=""){
   </form>`;
   addPwToggles(G());
   G().querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>viewAuth(b.dataset.go));
+  $("#aGoogle") && ($("#aGoogle").onclick=async()=>{
+    const {error}=await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo:location.origin+location.pathname}});
+    if(error){ const err=$("#aErr"); err.textContent=/provider is not enabled|Unsupported provider/i.test(error.message)?"O login com Google ainda não foi ativado. Entre com e-mail e senha por enquanto.":"Não consegui abrir o login do Google: "+error.message; err.hidden=false; }
+  });
   $("#authForm").onsubmit=async e=>{
     e.preventDefault();
     const err=$("#aErr"), ok=$("#aOk"); err.hidden=true; ok.hidden=true;
@@ -2485,6 +2501,561 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState=
 setTimeout(checkUpdate, 15000);
 
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+
+<!-- Sala de reunião: simulated video call with AI participants (setup view + full-screen room). -->
+<style>
+/* ---------- Setup screen ---------- */
+.mt-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mt-mode{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);min-height:48px}
+.mt-mode b{font-size:1.02rem}
+.mt-mode span{color:var(--muted);font-size:.9rem;line-height:1.4}
+.mt-mode[aria-pressed="true"]{border-color:var(--neon-cyan,#00f0ff);box-shadow:0 0 0 1px var(--neon-cyan,#00f0ff),0 0 22px rgba(0,240,255,.25);background:#0d2236}
+.mt-mode .mt-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:4px}
+.mt-mode .mt-ic svg{width:22px;height:22px}
+.mt-form{display:flex;flex-direction:column;gap:16px;padding:16px}
+.mt-form h2{font-size:1.05rem;margin:0}
+.mt-form .field{display:flex;flex-direction:column;gap:6px}
+.mt-form label{font-size:.875rem;color:var(--muted)}
+.mt-form input[type=text],.mt-form textarea,.mt-form select{width:100%;box-sizing:border-box;background:#071120;border:1px solid var(--line-2);border-radius:8px;color:var(--fg);padding:11px 12px;font:inherit;font-size:.95rem;min-height:44px}
+.mt-form textarea{min-height:88px;resize:vertical}
+.mt-people{display:flex;flex-direction:column;gap:10px}
+.mt-person{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;background:#071120}
+.mt-person .mt-ph{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--line-2);background:#13243a;padding:0;position:relative}
+.mt-person .mt-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-person .mt-ph small{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.65);font-size:.68rem;padding:2px 0;color:#fff}
+.mt-person .mt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mt-person .mt-fields .full{grid-column:1/-1}
+.mt-person input,.mt-person select{min-height:44px}
+@media (max-width:560px){ .mt-person{grid-template-columns:auto 1fr} .mt-person .mt-del{grid-column:1/-1;justify-self:end} .mt-person .mt-fields{grid-template-columns:1fr} }
+.mt-add{align-self:flex-start}
+.mt-count{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.mt-themes{display:flex;flex-direction:column;gap:8px}
+.mt-theme{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);background:#071120;color:var(--fg);min-height:48px;line-height:1.4}
+.mt-theme small{display:block;color:var(--muted);margin-top:2px}
+.mt-theme[aria-pressed="true"]{border-color:var(--neon-cyan,#00f0ff);box-shadow:0 0 0 1px var(--neon-cyan,#00f0ff)}
+.mt-file{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mt-file .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-start{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt-hist{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- Avatar picker ---------- */
+.mt-pick-bg{position:fixed;inset:0;z-index:60;background:rgba(2,6,12,.72);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){ .mt-pick-bg{align-items:center} }
+.mt-pick{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel-2);border:1px solid var(--line-2);border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:14px}
+@media (min-width:700px){ .mt-pick{border-radius:16px} }
+.mt-pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mt-pick-grid button{aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid transparent;padding:0;background:#13243a}
+.mt-pick-grid button:focus-visible,.mt-pick-grid button[aria-pressed="true"]{border-color:var(--neon-cyan,#00f0ff)}
+.mt-pick-grid img{width:100%;height:100%;display:block}
+
+/* ---------- The room (Meet-like) ---------- */
+.meet{position:fixed;inset:0;z-index:50;background:#202124;color:#e8eaed;display:flex;flex-direction:column;font-family:inherit}
+.meet[hidden]{display:none}
+.meet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+.meet-top .ttl{display:flex;flex-direction:column;min-width:0}
+.meet-top .ttl b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meet-top .ttl span{font-size:.8rem;color:#bdc1c6}
+.meet-time{font-family:var(--mono);font-size:.85rem;color:#bdc1c6;white-space:nowrap}
+.meet-stage{flex:1;min-height:0;display:flex;gap:10px;padding:6px 12px}
+.meet-stage.share .meet-grid{width:min(300px,32%);grid-template-columns:1fr !important;align-content:start;overflow:auto}
+.meet-screen{display:none;flex:1;min-width:0;border-radius:12px;background:#fff;color:#1f2937;padding:22px 26px;overflow:auto;flex-direction:column;gap:10px}
+.meet-stage.share .meet-screen{display:flex}
+.meet-screen .who{font-size:.78rem;color:#5f6368;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.meet-screen h3{margin:0;font-size:1.35rem;color:#111827}
+.meet-screen ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.45}
+.meet-grid{flex:1;min-width:0;min-height:0;display:grid;gap:10px;grid-auto-rows:minmax(0,1fr)}
+.meet-stage.share .meet-grid{grid-auto-rows:auto}
+.meet-stage.share .tile{aspect-ratio:16/10}
+.tile{position:relative;border-radius:12px;overflow:hidden;background:#3c4043;min-height:0;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .15s}
+.tile img.ph,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tile .ph-blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55)}
+.tile .ph-round{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:38%;max-width:120px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.tile .nm{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .nm small{color:#c8ccd1;margin-left:4px}
+.tile .bars{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#1a73e8;display:none;align-items:center;justify-content:center;gap:2px}
+.tile .bars i{width:3px;height:6px;background:#fff;border-radius:2px;animation:mtBar .9s ease-in-out infinite}
+.tile .bars i:nth-child(2){animation-delay:.15s}.tile .bars i:nth-child(3){animation-delay:.3s}
+@keyframes mtBar{50%{height:14px}}
+.tile.speaking{outline-color:#8ab4f8}
+.me-ini{width:34%;max-width:96px;aspect-ratio:1;border-radius:50%;background:#7b1fa2;display:grid;place-items:center;font-size:clamp(1rem,4vw,2rem);color:#fff;margin-bottom:8%}
+.mt-person .mt-fields label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.mt-person .mt-fields label.full{grid-column:1/-1}
+.tile.speaking .bars{display:flex}
+.tile .muted-ic{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center}
+.tile .muted-ic svg{width:14px;height:14px}
+.tile.speaking .muted-ic{display:none}
+.tile .think{position:absolute;right:8px;top:8px;font-size:.72rem;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:12px;display:none}
+.tile.thinking .think{display:block}
+@media (prefers-reduced-motion:reduce){ .tile .bars i{animation:none;height:10px} }
+.meet-cap{min-height:64px;padding:8px 16px;display:flex;justify-content:center}
+.meet-cap .in{max-width:860px;width:100%;background:rgba(0,0,0,.55);border-radius:10px;padding:10px 14px;font-size:1rem;line-height:1.45}
+.meet-cap .in b{color:#8ab4f8;margin-right:6px}
+.meet-cap .in .tip{position:static;display:block;width:auto;background:none;border:0;box-shadow:none;padding:0;margin-top:6px;color:#fdd663;font-size:.88rem}
+.meet-cap .in .tip::before{display:none}
+.meet-cap[hidden]{display:none}
+.meet-type{display:flex;gap:8px;padding:0 16px 8px;max-width:860px;margin:0 auto;width:100%;box-sizing:border-box}
+.meet-type textarea{flex:1;min-height:48px;background:#303134;border:1px solid #5f6368;border-radius:10px;color:#e8eaed;padding:10px;font:inherit}
+.meet-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));flex-wrap:wrap}
+.mb{width:52px;height:52px;border-radius:50%;border:0;background:#3c4043;color:#e8eaed;display:grid;place-items:center}
+.mb svg{width:22px;height:22px}
+.mb.off{background:#ea4335;color:#fff}
+.mb.on{background:#8ab4f8;color:#202124}
+.mb.end{width:72px;border-radius:26px;background:#ea4335;color:#fff}
+.mb-done{height:52px;border-radius:26px;border:0;padding:0 18px;background:#8ab4f8;color:#202124;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.mb-done[hidden]{display:none}
+.meet-state{font-size:.82rem;color:#bdc1c6;text-align:center;padding:0 16px;min-height:20px}
+.meet-state.listen{color:#81c995}
+.meet-result{position:absolute;inset:0;overflow:auto;background:var(--bg);color:var(--fg);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 32px;z-index:2}
+.meet-result[hidden]{display:none}
+.meet-result .in{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+@media (max-width:700px){
+  .meet-stage{flex-direction:column;padding:4px 8px}
+  .meet-stage.share .meet-grid{width:100%;grid-template-columns:repeat(auto-fit,minmax(78px,1fr)) !important;flex:none;max-height:none}
+  .meet-stage.share .meet-screen{padding:14px 16px}
+  .meet-stage.share .tile{aspect-ratio:1}
+  .meet-stage.share .tile .nm small,.meet-stage.share .tile .muted-ic{display:none}
+  .meet-stage.share .tile .nm{font-size:.7rem;padding:2px 6px;left:4px;bottom:4px}
+  .meet-stage.share .tile img.ph{object-position:50% 20%}
+  .meet-stage.share .meet-screen h3{font-size:1.1rem}
+  .tile .nm{font-size:.72rem}
+  .mb{width:48px;height:48px}
+  .mb.end{width:64px}
+}
+</style>
+
+<div class="meet" id="meet" hidden role="dialog" aria-modal="true" aria-label="Sala de reunião">
+  <div class="meet-top"><div class="ttl"><b id="meetTitle">Reunião</b><span id="meetSub"></span></div><span class="meet-time" id="meetTime">00:00</span></div>
+  <div class="meet-stage" id="meetStage">
+    <div class="meet-screen" id="meetScreen"></div>
+    <div class="meet-grid" id="meetGrid"></div>
+  </div>
+  <div class="meet-state" id="meetState" aria-live="polite"></div>
+  <div class="meet-cap" id="meetCap"><div class="in" id="meetCapIn"></div></div>
+  <div class="meet-type" id="meetType" hidden><textarea id="meetTypeIn" placeholder="Microfone indisponível. Digite sua resposta (ou use Win + H para ditar) e aperte Enter."></textarea></div>
+  <div class="meet-bar">
+    <button class="mb" id="mbMic" aria-label="Pausar microfone"></button>
+    <button class="mb" id="mbCam" aria-label="Ligar câmera"></button>
+    <button class="mb on" id="mbCc" aria-label="Esconder legendas"></button>
+    <button class="mb-done" id="mbDone" hidden>Terminei de falar</button>
+    <button class="mb end" id="mbEnd" aria-label="Sair da reunião"></button>
+  </div>
+  <div class="meet-result" id="meetResult" hidden><div class="in" id="meetResultIn"></div></div>
+</div>
+
+<script>
+/* ================= Sala de reunião ================= */
+const MI = {
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>',
+  micOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.7-1.3M19 11a7 7 0 0 1-1.1 3.8M5 11a7 7 0 0 0 10.6 6M12 18v3"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>',
+  camOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M16 16v0a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2M10 6h4a2 2 0 0 1 2 2v2l6-3v10"/></svg>',
+  cc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg>',
+  end:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.4 0-6.6 1-9 2.8a1.5 1.5 0 0 0-.3 2l1.4 2a1.5 1.5 0 0 0 1.9.4l2.4-1.2a1.5 1.5 0 0 0 .8-1.4V12a12 12 0 0 1 5.6 0v1.6c0 .6.3 1.1.8 1.4l2.4 1.2a1.5 1.5 0 0 0 1.9-.4l1.4-2a1.5 1.5 0 0 0-.3-2C18.6 10 15.4 9 12 9Z"/></svg>',
+  present:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M12 7v6M9 10l3-3 3 3"/></svg>',
+  invite:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M8.5 9.5v5M6 12h5"/></svg>',
+  mutedSmall:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.7-1.3M19 11a7 7 0 0 1-1.1 3.8M5 11a7 7 0 0 0 10.6 6"/></svg>'
+};
+
+/* ---- Illustrated avatar gallery (drawn locally, no external images) ---- */
+const AV_SKIN=["#f1c7a5","#e0a985","#c68863","#a0683f","#7b4a2a","#5a3520"];
+const AV_HAIR=["#1c1410","#3b2416","#6b4423","#b07a3c","#d9b46a","#8a8a8a","#2b2b2b","#4a2a5a"];
+const AV_SHIRT=["#1a73e8","#0f9d58","#c5221f","#7b1fa2","#f29900","#00897b","#455a64","#ad1457"];
+const AV_BG=["#cfe3ff","#d7f3e3","#ffe0d6","#efe0ff","#fff1cc","#d6f1ef","#e3e8ee","#ffd8e8"];
+/* Real-looking AI portraits (public/person-NN.jpg): 7 men, 10 women */
+const AVATARS=[{src:"person-01.jpg",g:"male"},{src:"person-02.jpg",g:"male"},{src:"person-03.jpg",g:"male"},{src:"person-04.jpg",g:"male"},{src:"person-05.jpg",g:"male"},{src:"person-06.jpg",g:"male"},{src:"person-07.jpg",g:"male"},{src:"person-08.jpg",g:"female"},{src:"person-09.jpg",g:"female"},{src:"person-10.jpg",g:"female"},{src:"person-11.jpg",g:"female"},{src:"person-12.jpg",g:"female"},{src:"person-13.jpg",g:"female"},{src:"person-14.jpg",g:"female"},{src:"person-15.jpg",g:"female"},{src:"person-16.jpg",g:"female"},{src:"person-17.jpg",g:"female"}];
+function avatarSVG(a){
+  if(a&&a.src) return a.src;
+  const s=AV_SKIN[a.skin], h=AV_HAIR[a.hair], sh=AV_SHIRT[a.shirt], bg=AV_BG[a.bg];
+  const back={long:`<path d="M58 92c-4 40 0 70 6 84h72c6-14 10-44 6-84z" fill="${h}"/>`, bob:`<path d="M60 90c-6 26-4 44 2 56h76c6-12 8-30 2-56z" fill="${h}"/>`,
+    curly:`<g fill="${h}">${[[62,84],[70,66],[86,56],[104,54],[122,60],[136,74],[140,94],[60,104],[142,112],[62,124],[140,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16"/>`).join("")}</g>`,
+    afro:`<circle cx="100" cy="86" r="50" fill="${h}"/>`}[a.style]||"";
+  const front={short:`<path d="M66 88c0-26 16-38 34-38s34 12 34 38c-8-12-20-16-34-16s-26 4-34 16z" fill="${h}"/>`,
+    side:`<path d="M66 92c-2-30 16-42 36-42 20 0 34 14 32 40-10-14-24-20-44-16-10 2-18 8-24 18z" fill="${h}"/>`,
+    long:`<path d="M64 96c-2-30 14-46 36-46s38 16 36 46c-6-16-20-26-36-26s-30 10-36 26z" fill="${h}"/>`,
+    bob:`<path d="M64 96c-2-30 14-46 36-46s38 16 36 46c-4-12-18-22-36-22s-32 10-36 22z" fill="${h}"/>`,
+    bun:`<circle cx="100" cy="42" r="14" fill="${h}"/><path d="M66 90c0-24 16-38 34-38s34 14 34 38c-8-12-20-18-34-18s-26 6-34 18z" fill="${h}"/>`,
+    curly:"", afro:"", bald:`<path d="M68 82c4-16 16-26 32-26s28 10 32 26c-8-8-20-12-32-12s-24 4-32 12z" fill="${h}" opacity=".35"/>`}[a.style]||"";
+  const glasses=a.glasses?`<g fill="none" stroke="#222" stroke-width="3"><circle cx="86" cy="100" r="10"/><circle cx="114" cy="100" r="10"/><path d="M96 100h8"/></g>`:"";
+  const beard=a.beard?`<path d="M74 106c2 24 14 34 26 34s24-10 26-34c-6 10-14 14-26 14s-20-4-26-14z" fill="${h}"/>`:"";
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/>${back}
+  <path d="M40 200c4-38 30-56 60-56s56 18 60 56z" fill="${sh}"/><rect x="88" y="128" width="24" height="22" rx="8" fill="${s}"/>
+  <ellipse cx="100" cy="100" rx="34" ry="40" fill="${s}"/><circle cx="66" cy="102" r="7" fill="${s}"/><circle cx="134" cy="102" r="7" fill="${s}"/>
+  ${front}<circle cx="87" cy="101" r="3.6" fill="#222"/><circle cx="113" cy="101" r="3.6" fill="#222"/>
+  <path d="M88 122c7 6 17 6 24 0" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>${beard}${glasses}</svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const avSrc = p => p.photo && p.photo.startsWith("data:image/") ? p.photo : avatarSVG(AVATARS[(+String(p.photo||"av:0").slice(3)||0)%AVATARS.length]);
+
+/* ---- Setup state ---- */
+const MT = { mode:"present", people:[], theme:"", material:null, notes:"", invited:null, pickTheme:null };
+function mtLoad(){ const s=D().meetSetup; if(s){ MT.people=(s.people||[]).slice(0,5); MT.theme=s.theme||""; MT.notes=s.notes||""; MT.material=s.material||null; } }
+function mtSave(){ D().meetSetup={people:MT.people, theme:MT.theme, notes:MT.notes, material:MT.material}; Store.save(); }
+const blankPerson = i => ({name:"", role:"", dept:"", gender:"", photo:"av:"+(i*5%AVATARS.length)});
+
+function renderMeetSetup(){
+  if(!MT._loaded){ mtLoad(); MT._loaded=true; }
+  const box=$("#meetSetup"); if(!box) return;
+  const present=MT.mode==="present";
+  const mats=(typeof MATS!=="undefined"?MATS:[]).filter(m=>m.kind!=="resume");
+  const hist=(D().convos||[]).filter(c=>c.mode==="meeting").slice(0,5);
+  box.innerHTML=`
+  <div class="mt-modes" role="group" aria-label="Tipo de reunião">
+    <button class="mt-mode" data-mode="present" aria-pressed="${present}"><span class="mt-ic t-cya">${MI.present}</span><b>Eu apresento</b><span>Você monta a reunião: quem participa, o tema e o material. Depois apresenta e responde às perguntas.</span></button>
+    <button class="mt-mode" data-mode="invited" aria-pressed="${!present}"><span class="mt-ic t-pnk">${MI.invite}</span><b>Fui chamado para a call</b><span>A TalKTome cria a reunião, os participantes e o assunto. Você entra e participa como convidado.</span></button>
+  </div>
+  ${present?presentForm(mats):invitedForm()}
+  ${hist.length?`<div class="panel mt-form"><h2>Reuniões anteriores</h2><div class="mt-hist">${hist.map(c=>`<button class="convo" data-mid="${c.id}"><span><b>${esc(c.theme)}</b><br><span class="meta">${new Date(c.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} · ${c.mins} min · ${(c.people||[]).length} participantes</span></span><span class="sc">${c.score}</span></button>`).join("")}</div></div>`:""}`;
+  box.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{ MT.mode=b.dataset.mode; renderMeetSetup(); });
+  box.querySelectorAll("[data-mid]").forEach(b=>b.onclick=()=>meetReview(b.dataset.mid));
+  present?bindPresentForm():bindInvitedForm();
+}
+
+function personCard(p,i,editable=true){
+  return `<div class="mt-person" data-i="${i}">
+    <button type="button" class="mt-ph" data-pick="${i}" aria-label="Escolher foto de ${esc(p.name||"participante "+(i+1))}"><img src="${avSrc(p)}" alt=""><small>Trocar</small></button>
+    <div class="mt-fields">
+      <label>Nome<input type="text" data-f="name" value="${esc(p.name)}" placeholder="Ex.: Sarah" ${editable?"":"readonly"}></label>
+      <label>Departamento<input type="text" data-f="dept" value="${esc(p.dept)}" placeholder="Ex.: Produto" ${editable?"":"readonly"}></label>
+      <label class="full">Perfil<input type="text" data-f="role" value="${esc(p.role)}" placeholder="Ex.: Gerente de Produto, direta e cética" ${editable?"":"readonly"}></label>
+      <label>Voz<select data-f="gender"><option value="">Automática</option><option value="female" ${p.gender==="female"?"selected":""}>Feminina</option><option value="male" ${p.gender==="male"?"selected":""}>Masculina</option></select></label>
+    </div>
+    ${editable?`<button type="button" class="btn ghost mt-del" data-del="${i}" aria-label="Remover participante ${i+1}">Remover</button>`:""}
+  </div>`;
+}
+function presentForm(mats){
+  const m=MT.material;
+  return `<div class="panel mt-form">
+    <h2>1. Tema da reunião</h2>
+    <div class="field"><label for="mtTheme">Sobre o que você vai apresentar?</label><input type="text" id="mtTheme" value="${esc(MT.theme)}" placeholder="Ex.: Nova voz e tom do onboarding do app"></div>
+    <h2>2. Material da apresentação</h2>
+    <div class="mt-file">${m?`<span class="chip">${esc(m.title)}</span><button class="btn ghost" id="mtMatClear">Tirar</button>`:""}
+      <label class="btn" for="mtFile">Enviar arquivo</label><input type="file" id="mtFile" accept=".pdf,.txt,.md,application/pdf,text/plain" hidden>
+      ${mats.length?`<select id="mtMatSel" aria-label="Usar um dos meus materiais" style="max-width:260px"><option value="">Ou use um dos meus materiais</option>${mats.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join("")}</select>`:""}</div>
+    <p class="hint" id="mtFileState">PDF ou texto. Os participantes leem o material e fazem perguntas sobre ele.</p>
+    <div class="field"><label for="mtNotes">Pontos principais (opcional)</label><textarea id="mtNotes" placeholder="Escreva os tópicos que você vai cobrir, se quiser.">${esc(MT.notes)}</textarea></div>
+    <h2>3. Participantes <span class="mt-count">${MT.people.length}/5</span></h2>
+    <div class="mt-people">${MT.people.map((p,i)=>personCard(p,i)).join("")||`<p class="hint">Ninguém ainda. Adicione até 5 pessoas: quem são, o cargo e o departamento. Cada uma vai fazer perguntas do ponto de vista dela.</p>`}</div>
+    <div class="mt-start">${MT.people.length<5?`<button class="btn" id="mtAdd">+ Adicionar participante</button>`:""}<button class="btn ghost" id="mtFill">Completar com IA</button></div>
+    <p class="err" id="mtErr" hidden></p>
+    <div class="mt-start"><button class="btn primary" id="mtGo">${MI.present}Entrar na reunião e apresentar</button></div>
+  </div>`;
+}
+function readPeople(){
+  $("#meetSetup").querySelectorAll(".mt-person").forEach(el=>{ const p=MT.people[+el.dataset.i]; if(!p) return; el.querySelectorAll("[data-f]").forEach(f=>{ p[f.dataset.f]=f.value.trim(); }); });
+}
+function bindPeople(){
+  const box=$("#meetSetup");
+  box.querySelectorAll(".mt-person [data-f]").forEach(f=>f.onchange=()=>{ readPeople(); mtSave(); });
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ readPeople(); MT.people.splice(+b.dataset.del,1); mtSave(); renderMeetSetup(); });
+  box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ readPeople(); pickAvatar(+b.dataset.pick); });
+}
+function bindPresentForm(){
+  bindPeople();
+  $("#mtTheme").oninput=e=>{ MT.theme=e.target.value; };
+  $("#mtTheme").onchange=mtSave;
+  $("#mtNotes").onchange=e=>{ MT.notes=e.target.value; mtSave(); };
+  $("#mtAdd") && ($("#mtAdd").onclick=()=>{ readPeople(); MT.people.push(blankPerson(MT.people.length)); mtSave(); renderMeetSetup(); const ins=$("#meetSetup").querySelectorAll('.mt-person input[data-f="name"]'); ins[ins.length-1]?.focus(); });
+  $("#mtMatClear") && ($("#mtMatClear").onclick=()=>{ MT.material=null; mtSave(); renderMeetSetup(); });
+  $("#mtMatSel") && ($("#mtMatSel").onchange=e=>{ const m=MATS.find(x=>String(x.id)===e.target.value); if(m){ MT.material={title:m.title, summary:m.summary}; mtSave(); renderMeetSetup(); } });
+  $("#mtFile").onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return; const st=$("#mtFileState"); st.textContent="Lendo o material com a IA…";
+    try{ const row=await addFileMaterial(f,"file"); MT.material={title:row.title, summary:row.summary}; mtSave(); toast("Material lido e salvo em Meus materiais."); renderMeetSetup(); }
+    catch(err){ st.textContent=err?.message||"Não consegui ler esse arquivo."; }
+  };
+  $("#mtFill").onclick=()=>fillPeopleAI();
+  $("#mtGo").onclick=()=>{
+    readPeople(); MT.theme=$("#mtTheme").value.trim(); MT.notes=$("#mtNotes").value.trim(); mtSave();
+    const err=$("#mtErr"); err.hidden=true;
+    const people=MT.people.filter(p=>p.name);
+    if(!MT.theme){ err.textContent="Escreva o tema da reunião."; err.hidden=false; $("#mtTheme").focus(); return; }
+    if(!people.length){ err.textContent="Adicione pelo menos 1 participante com nome."; err.hidden=false; return; }
+    meetStart({mode:"present", theme:MT.theme, people:people.map(fixPerson), material:MT.material, notes:MT.notes});
+  };
+}
+function fixPerson(p,i){ return {...p, role:p.role||"colleague", dept:p.dept||"", gender:p.gender||AVATARS[(+String(p.photo).slice(3)||0)%AVATARS.length]?.g||(i%2?"male":"female")}; }
+
+async function fillPeopleAI(){
+  readPeople(); const btn=$("#mtFill"); btn.disabled=true; btn.textContent="Criando…";
+  const s=await getSample(); if(!s){ btn.disabled=false; return toast("IA indisponível."); }
+  const need=Math.max(1, Math.min(5, MT.people.length||3));
+  try{
+    const out=await s.json(`Create ${need} realistic coworkers who would attend a work meeting where ${learner()} presents "${MT.theme||"a project update"}". Mix seniority and departments relevant to the student's field. Existing partial data to keep (fill only empty fields): ${JSON.stringify(MT.people.slice(0,need).map(p=>({name:p.name,role:p.role,dept:p.dept,gender:p.gender})))}
+Return ONLY JSON: {"people":[{"name":"first name common in ${L().name}-speaking countries","role":"cargo e jeito de ser em português, curto (ex.: Gerente de Produto, direta e cética)","dept":"departamento em português","gender":"female|male"}]}`,{modelTier:"quick"});
+    (out.people||[]).slice(0,5).forEach((q,i)=>{ const p=MT.people[i]||(MT.people[i]=blankPerson(i)); ["name","role","dept","gender"].forEach(k=>{ if(!p[k]) p[k]=q[k]||""; }); if(!MT.people[i]._photoSet) p.photo=pickAvatarFor(p.gender,i); });
+    mtSave(); renderMeetSetup();
+  }catch(e){ toast(aiError(e)); btn.disabled=false; btn.textContent="Completar com IA"; }
+}
+function pickAvatarFor(g,i){ const idx=AVATARS.map((a,k)=>[a,k]).filter(([a])=>!g||a.g===g); const k=idx[i%idx.length][1]; return "av:"+k; }
+
+function invitedForm(){
+  const v=MT.invited;
+  if(!v) return `<div class="panel mt-form">
+    <h2>A TalKTome monta a reunião</h2>
+    <p class="muted">Ela cria os participantes, o motivo da call e três opções de tema com base no seu trabalho. Você escolhe o tema ou deixa ela escolher.</p>
+    <p class="err" id="mtErr" hidden></p>
+    <div class="mt-start"><button class="btn primary" id="mtCreate">${MI.invite}Criar a reunião</button></div></div>`;
+  return `<div class="panel mt-form">
+    <h2>Você foi chamado para: ${esc(v.title)}</h2>
+    <p class="muted">${esc(v.context_pt)}</p>
+    <h2>Escolha o tema</h2>
+    <div class="mt-themes" role="group" aria-label="Temas">${v.themes.map((t,i)=>`<button class="mt-theme" data-th="${i}" aria-pressed="${MT.pickTheme===i}"><b>${esc(t.title)}</b><small>${esc(t.title_pt||"")} · ${esc(t.why_pt||"")}</small></button>`).join("")}
+      <button class="mt-theme" data-th="-1" aria-pressed="${MT.pickTheme===-1||MT.pickTheme==null}"><b>Deixa a IA escolher</b><small>A TalKTome escolhe um dos temas na hora da reunião.</small></button></div>
+    <h2>Participantes <span class="mt-count">${v.people.length}</span></h2>
+    <p class="hint">Toque na foto para trocar a imagem ou enviar uma do seu computador.</p>
+    <div class="mt-people">${v.people.map((p,i)=>personCard(p,i,false)).join("")}</div>
+    <div class="mt-start"><button class="btn primary" id="mtGo">${MI.invite}Entrar na call</button><button class="btn ghost" id="mtRedo">Criar outra reunião</button></div></div>`;
+}
+function bindInvitedForm(){
+  const box=$("#meetSetup");
+  $("#mtCreate") && ($("#mtCreate").onclick=createInvited);
+  if(!MT.invited) return;
+  box.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{ MT.pickTheme=+b.dataset.th; renderMeetSetup(); });
+  box.querySelectorAll('.mt-person select[data-f="gender"]').forEach(s=>s.onchange=()=>{ MT.invited.people[+s.closest(".mt-person").dataset.i].gender=s.value; });
+  box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>pickAvatar(+b.dataset.pick, true));
+  $("#mtRedo").onclick=()=>{ MT.invited=null; MT.pickTheme=null; createInvited(); };
+  $("#mtGo").onclick=()=>{
+    const v=MT.invited, i=MT.pickTheme==null||MT.pickTheme<0 ? Math.floor(Math.random()*v.themes.length) : MT.pickTheme;
+    meetStart({mode:"invited", title:v.title, context:v.context, theme:v.themes[i].title, people:v.people.map(fixPerson)});
+  };
+}
+async function createInvited(){
+  const btn=$("#mtCreate")||$("#mtRedo"); if(btn){ btn.disabled=true; btn.textContent="Criando a reunião…"; }
+  const s=await getSample(); if(!s){ toast("IA indisponível."); return; }
+  try{
+    const v=await s.json(`Invent a realistic work meeting that ${learner()} has been invited to join. Base it on the student's real work:
+${materialsContext(2500)}
+Return ONLY JSON:
+{"title":"meeting name in ${L().name}","context":"2 sentences in ${L().name}: why the student was called and what they will be asked","context_pt":"the same in Brazilian Portuguese",
+ "themes":[3 items {"title":"theme in ${L().name}","title_pt":"tradução","why_pt":"por que seria útil treinar isso, curto"}],
+ "people":[3 or 4 items {"name":"first name","role":"cargo e jeito de ser em português, curto","dept":"departamento em português","gender":"female|male"}]}
+The first person is the meeting host.`,{modelTier:"quick"});
+    v.people=(v.people||[]).slice(0,5).map((p,i)=>({...p, photo:pickAvatarFor(p.gender,i)}));
+    if(!v.themes?.length||!v.people.length) throw {message:"A IA não montou a reunião. Tente de novo."};
+    MT.invited=v; MT.pickTheme=null; renderMeetSetup();
+  }catch(e){ toast(e?.message||aiError(e)); renderMeetSetup(); }
+}
+
+/* ---- Avatar picker sheet ---- */
+function pickAvatar(i, invited=false){
+  const list=invited?MT.invited.people:MT.people, p=list[i]; if(!p) return;
+  const bg=document.createElement("div"); bg.className="mt-pick-bg"; bg.setAttribute("role","dialog"); bg.setAttribute("aria-modal","true"); bg.setAttribute("aria-label","Escolher foto");
+  bg.innerHTML=`<div class="mt-pick"><div class="sheet-head"><h2 style="margin:0;font-size:1.05rem">Foto de ${esc(p.name||"participante")}</h2><button class="btn ghost" data-x>Fechar</button></div>
+    <div class="mt-pick-grid">${AVATARS.map((a,k)=>`<button data-av="${k}" aria-pressed="${p.photo==="av:"+k}" aria-label="Imagem ${k+1}"><img src="${avatarSVG(a)}" alt=""></button>`).join("")}</div>
+    <label class="btn primary" style="justify-content:center">Enviar foto do computador<input type="file" accept="image/*" hidden data-up></label></div>`;
+  document.body.appendChild(bg);
+  const done=()=>{ bg.remove(); invited?renderMeetSetup():(mtSave(),renderMeetSetup()); };
+  bg.onclick=e=>{ if(e.target===bg||e.target.closest("[data-x]")) bg.remove(); const b=e.target.closest("[data-av]"); if(b){ p.photo="av:"+b.dataset.av; p._photoSet=1; if(!p.gender) p.gender=AVATARS[+b.dataset.av].g; done(); } };
+  bg.querySelector("[data-up]").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ p.photo=await squarePhoto(f,320); p._photoSet=1; done(); }catch(_){ toast("Não consegui abrir essa imagem."); } };
+  bg.querySelector("[data-av]").focus();
+}
+
+/* ================= The room ================= */
+const Meet={active:false};
+function tileHTML(p,i){
+  const src=avSrc(p), up=p.photo&&p.photo.startsWith("data:image/jpeg");
+  return `<div class="tile" id="tile${i}">${up?`<div class="ph-blur" style="background-image:url('${src}')"></div><img class="ph-round" src="${src}" alt="">`:`<img class="ph" src="${src}" alt="">`}
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="muted-ic" aria-hidden="true">${MI.mutedSmall}</span><span class="think">pensando…</span>
+    <span class="nm">${esc(p.name)}<small>${esc(p.dept||"")}</small></span></div>`;
+}
+function meLabel(){ return (PF.name||"Você").split(" ")[0]; }
+function layoutGrid(){
+  const n=Meet.people.length+1, w=innerWidth, share=$("#meetStage").classList.contains("share");
+  if(share) return;
+  const cols = w<700 ? (n<=2?1:2) : n<=2?2 : n<=4?2 : 3;
+  $("#meetGrid").style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+}
+function meetStart(cfg){
+  Object.assign(Meet,{active:true, ending:false, paused:false, msgs:[], startedAt:Date.now(), rec:null, srBlocked:!SR, fails:0, phase:cfg.mode==="present"?"opening":"talk", camStream:null, cc:true, ...cfg});
+  $("#meetTitle").textContent = cfg.mode==="present" ? cfg.theme : (cfg.title||cfg.theme);
+  $("#meetSub").textContent = cfg.mode==="present" ? `Você apresenta · ${cfg.people.length} participantes` : `Tema: ${cfg.theme}`;
+  const stage=$("#meetStage"); stage.classList.toggle("share", cfg.mode==="present");
+  if(cfg.mode==="present"){
+    const pts=(cfg.notes||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,6);
+    $("#meetScreen").innerHTML=`<span class="who">${esc(meLabel())} está apresentando</span><h3>${esc(cfg.theme)}</h3>${cfg.material?`<p style="margin:0;color:#4b5563">${esc(cfg.material.title)}</p>`:""}${pts.length?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:cfg.material?`<p style="margin:0;line-height:1.5;color:#374151">${esc(cfg.material.summary.slice(0,420))}…</p>`:""}`;
+  }
+  const myPh=(window.prefs?window.prefs().avatar:null)||null;
+  $("#meetGrid").innerHTML = cfg.people.map(tileHTML).join("") +
+    `<div class="tile" id="tileMe">${myPh?`<div class="ph-blur" style="background-image:url('${myPh}')"></div><img class="ph-round" src="${myPh}" alt="">`:`<div style="position:absolute;inset:0;display:grid;place-items:center"><span class="me-ini">${esc(meLabel()[0]||"V")}</span></div>`}<video id="meVideo" autoplay muted playsinline hidden></video>
+     <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm">${esc(meLabel())} (você)</span></div>`;
+  layoutGrid(); addEventListener("resize", layoutGrid);
+  $("#mbMic").innerHTML=MI.mic; $("#mbMic").className="mb"; $("#mbCam").innerHTML=MI.camOff; $("#mbCam").className="mb off"; $("#mbCc").innerHTML=MI.cc; $("#mbCc").className="mb on"; $("#mbEnd").innerHTML=MI.end;
+  $("#meetCap").hidden=false; $("#meetCapIn").innerHTML=""; $("#meetResult").hidden=true; $("#meetType").hidden=true; $("#mbDone").hidden=true;
+  $("#meet").hidden=false; document.body.style.overflow="hidden";
+  clearInterval(Meet.clock); Meet.clock=setInterval(()=>{ const s=Math.floor((Date.now()-Meet.startedAt)/1000); $("#meetTime").textContent=`${String(s/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; },1000);
+  if("speechSynthesis" in window) speechSynthesis.getVoices();
+  aiTurn();
+}
+function meetState(t, cls=""){ const el=$("#meetState"); el.textContent=t; el.className="meet-state "+cls; }
+function setSpeaking(id){ document.querySelectorAll("#meetGrid .tile").forEach(t=>t.classList.toggle("speaking", t.id===id)); }
+function setThinking(i){ document.querySelectorAll("#meetGrid .tile").forEach(t=>t.classList.toggle("thinking", i!=null && t.id==="tile"+i)); }
+
+function meetVoiceFor(i){
+  const p=Meet.people[i], vs=voiceList(); if(!vs.length) return {voice:null,pitch:1};
+  const re=p.gender==="male"?MALE_RE:FEMALE_RE;
+  const same=vs.filter(v=>re.test(v.name)), pool=(same.length?same:vs).slice().sort((a,b)=>(/natural|neural/i.test(b.name)?1:0)-(/natural|neural/i.test(a.name)?1:0));
+  const nth=Meet.people.slice(0,i).filter(q=>q.gender===p.gender).length;
+  const v=pool[nth%pool.length]; const natural=/natural|neural/i.test(v.name);
+  return {voice:v, pitch: natural?1 : (p.gender==="male"?.85:1.05) + (nth%3)*.06};
+}
+function meetSay(i, text){
+  return new Promise(res=>{
+    if(!("speechSynthesis" in window)){ setTimeout(res, 800+text.length*45); return; }
+    speechSynthesis.cancel();
+    const {voice:v,pitch}=meetVoiceFor(i), u=new SpeechSynthesisUtterance(text);
+    u.voice=v; u.lang=v?.lang||L().tts; u.pitch=pitch; u.rate=.97;
+    let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(g); setSpeaking(null); res(); };
+    const g=setTimeout(fin, 3000+text.split(/\s+/).length*560);
+    u.onstart=()=>setSpeaking("tile"+i); u.onend=u.onerror=fin;
+    speechSynthesis.speak(u);
+  });
+}
+function meetSystem(){
+  const P=Meet.people.map((p,i)=>`${i}. ${p.name}: ${p.role}${p.dept?`, ${p.dept}`:""}`).join("\n");
+  const base=`You run a realistic multi-person VIDEO MEETING for spoken ${L().name} practice. The student is ${learner()}; their name is ${meLabel()}. Their words come from speech recognition: ignore missing punctuation and guess misrecognized words from context.
+Participants (you voice ALL of them, never the student):
+${P}
+Each participant keeps their own personality, seniority and department's point of view, and they refer to each other by name. Speak only ${L().name}${PF.lang==="en"?` (${PF.accent==="us"?"American":"British"} vocabulary)`:""}, natural spoken style, 1-3 short sentences per turn, one question at a time, no lists, no emojis, no markdown. Match the student's level.
+What you know about the student's work:
+${materialsContext(2000)}`;
+  if(Meet.mode==="present") return base+`
+MEETING TYPE: the student is PRESENTING "${Meet.theme}".${Meet.material?`\nPresentation material: ${Meet.material.title}. ${Meet.material.summary.slice(0,2500)}`:""}${Meet.notes?`\nStudent's talking points: ${Meet.notes}`:""}
+Flow: participant 0 opens briefly (greets, says why they are here) and hands the floor to ${meLabel()}. Then the student presents. After that, participants take turns asking ONE probing, realistic question each about the presentation and the material, from their own perspective (budget, deadlines, users, risks, metrics, tone of voice…), sometimes following up on the student's answer or reacting to another participant. After about 6 to 8 questions, participant 0 thanks everyone and closes the meeting (end=true).`;
+  return base+`
+MEETING TYPE: the student was INVITED to "${Meet.title}". Context: ${Meet.context}
+Theme of today's discussion: ${Meet.theme}.
+Flow: participant 0 hosts: welcomes everyone, introduces the student as a guest and explains why they were called. Participants discuss the theme naturally and keep bringing the student in: asking for opinions, experience, examples, estimates and recommendations from their field. Let different people speak; sometimes two participants exchange a line before turning to the student. After about 8 student answers, the host wraps up with next steps (end=true).`;
+}
+async function aiTurn(){
+  if(!Meet.active||Meet.ending) return;
+  const s=await getSample(); if(!s){ toast("IA indisponível."); return; }
+  const lastSpeaker=[...Meet.msgs].reverse().find(m=>m.who!=null)?.who;
+  setThinking(lastSpeaker!=null?(lastSpeaker+1)%Meet.people.length:0); meetState("Os participantes estão pensando…");
+  const transcript=Meet.msgs.map(m=>`${m.who==null?meLabel().toUpperCase()+" (student)":Meet.people[m.who].name}: ${m.text}`).join("\n")||"(meeting just started)";
+  const phaseNote = Meet.phase==="opening" ? "Write the host's opening now and hand over to the student." :
+    Meet.phase==="presented" ? "The student just finished presenting. Start the Q&A." : "Continue the meeting.";
+  try{
+    const r=await s.json(`${meetSystem()}
+
+TRANSCRIPT SO FAR:
+${transcript}
+
+${phaseNote} Choose who speaks next (not the same person twice in a row unless following up). If the student's LAST line has a clear grammar or vocabulary mistake, or is in Portuguese, put a very short correction in Portuguese in "tip"; otherwise "".
+Return ONLY JSON: {"speaker": index number, "text": "what they say", "tip": "", "end": false}`,{modelTier:"quick"});
+    if(!Meet.active||Meet.ending) return;
+    const i=Math.max(0,Math.min(Meet.people.length-1, +r.speaker||0)), text=String(r.text||"").trim();
+    setThinking(null);
+    Meet.msgs.push({who:i, text});
+    showCap(Meet.people[i].name, text, r.tip);
+    meetState(`${Meet.people[i].name} está falando`);
+    await meetSay(i, text);
+    if(!Meet.active||Meet.ending) return;
+    if(r.end || Meet.msgs.filter(m=>m.who==null).length>=14){ return meetEnd(); }
+    if(Meet.phase==="opening") Meet.phase="presenting";
+    meetListen();
+  }catch(e){ setThinking(null); toast(aiError(e)); meetState("A IA não respondeu. Fale de novo ou saia da reunião."); meetListen(); }
+}
+function showCap(name, text, tip){
+  $("#meetCapIn").innerHTML=`<b>${esc(name)}</b>${esc(text)}${tip?`<span class="tip">Dica: ${esc(tip)}</span>`:""}`;
+}
+function meetListen(){
+  if(!Meet.active||Meet.paused||Meet.ending) return;
+  const presenting=Meet.phase==="presenting";
+  $("#mbDone").hidden=false; $("#mbDone").textContent=presenting?"Terminei a apresentação":"Terminei de falar";
+  if(Meet.srBlocked) return meetType();
+  meetState(presenting?"Sua vez · apresente. Toque em “Terminei a apresentação” quando acabar.":"Sua vez · pode falar","listen");
+  setSpeaking("tileMe");
+  let finalTxt="", interim="", timer=null, forced=false; const started=Date.now();
+  const silence=presenting?7000:2200;
+  const start=()=>{
+    const r=new SR(); r.lang=L().sr; r.continuous=true; r.interimResults=true; Meet.rec=r;
+    r.onresult=e=>{ interim=""; for(let k=e.resultIndex;k<e.results.length;k++){ const x=e.results[k]; if(x.isFinal) finalTxt+=x[0].transcript.trim()+" "; else interim+=x[0].transcript; }
+      $("#meetCapIn").innerHTML=`<b>${esc(meLabel())}</b>${esc((finalTxt+interim).trim()||"…")}`; clearTimeout(timer); timer=setTimeout(()=>{ forced=true; try{r.stop();}catch(_){} }, silence); };
+    r.onerror=e=>{ if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error)) Meet.srBlocked=true; if(e.error==="network") Meet.fails++; };
+    r.onend=()=>{ if(!Meet.active||Meet.ending||Meet.paused){ Meet.rec=null; return; }
+      if(interim){ finalTxt+=interim+" "; interim=""; }
+      // Browsers stop listening on their own after a while: keep going until the student finishes.
+      if(!forced && !Meet.srBlocked && (presenting || !finalTxt.trim()) && Meet.fails<3){ if(Date.now()-started<500&&!finalTxt) Meet.fails++; try{ return start(); }catch(_){ Meet.srBlocked=true; } }
+      Meet.rec=null; clearTimeout(timer);
+      if(Meet.srBlocked && !finalTxt.trim()) return meetType();
+      meetHeard(finalTxt.trim());
+    };
+    try{ r.start(); }catch(e){ Meet.srBlocked=true; meetType(); }
+  };
+  Meet.forceDone=()=>{ forced=true; clearTimeout(timer); try{ Meet.rec?.stop(); }catch(_){} };
+  start();
+}
+function meetType(){
+  setSpeaking(null); $("#meetType").hidden=false; const ta=$("#meetTypeIn"); ta.value=""; ta.focus();
+  meetState("Microfone indisponível: digite sua fala e aperte Enter.");
+  ta.onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); const t=ta.value.trim(); if(t){ $("#meetType").hidden=true; meetHeard(t); } } };
+  Meet.forceDone=()=>{ const t=ta.value.trim(); if(t){ $("#meetType").hidden=true; meetHeard(t); } };
+}
+function meetHeard(text){
+  setSpeaking(null); $("#mbDone").hidden=true;
+  if(!text){ return meetListen(); }
+  if(FINISH_RE.test(text)){ const c=text.replace(FINISH_RE,"").trim(); if(c.split(" ").length>2) Meet.msgs.push({who:null,text:c}); return meetEnd(); }
+  Meet.msgs.push({who:null, text});
+  if(Meet.phase==="presenting") Meet.phase="presented"; else if(Meet.phase==="presented") Meet.phase="qa";
+  aiTurn();
+}
+function meetStopAll(){ Meet.paused=false; try{ Meet.rec?.abort(); }catch(_){} Meet.rec=null; if("speechSynthesis" in window) speechSynthesis.cancel(); setSpeaking(null); setThinking(null); }
+function meetCam(){
+  const b=$("#mbCam"), v=$("#meVideo");
+  if(Meet.camStream){ Meet.camStream.getTracks().forEach(t=>t.stop()); Meet.camStream=null; v.hidden=true; b.className="mb off"; b.innerHTML=MI.camOff; b.setAttribute("aria-label","Ligar câmera"); return; }
+  navigator.mediaDevices?.getUserMedia({video:{facingMode:"user"},audio:false}).then(st=>{ Meet.camStream=st; v.srcObject=st; v.hidden=false; b.className="mb"; b.innerHTML=MI.cam; b.setAttribute("aria-label","Desligar câmera"); })
+    .catch(()=>toast("Não consegui abrir a câmera. Libere a câmera para este site."));
+}
+function meetMic(){
+  const b=$("#mbMic"); Meet.paused=!Meet.paused;
+  if(Meet.paused){ try{ Meet.rec?.abort(); }catch(_){} b.className="mb off"; b.innerHTML=MI.micOff; b.setAttribute("aria-label","Ligar microfone"); meetState("Microfone pausado"); setSpeaking(null); }
+  else { b.className="mb"; b.innerHTML=MI.mic; b.setAttribute("aria-label","Pausar microfone"); if(!speechSynthesis.speaking) meetListen(); }
+}
+function meetClose(){
+  Meet.active=false; meetStopAll(); clearInterval(Meet.clock); removeEventListener("resize", layoutGrid);
+  if(Meet.camStream){ Meet.camStream.getTracks().forEach(t=>t.stop()); Meet.camStream=null; }
+  $("#meet").hidden=true; document.body.style.overflow="";
+  if(VIEW==="meeting") renderMeetSetup();
+}
+async function meetEnd(){
+  if(Meet.ending) return; Meet.ending=true; meetStopAll(); $("#mbDone").hidden=true; $("#meetType").hidden=true;
+  const mine=Meet.msgs.filter(m=>m.who==null).length;
+  const R=$("#meetResultIn"); $("#meetResult").hidden=false;
+  if(mine<2){ R.innerHTML=`<h2>Reunião encerrada</h2><p>A reunião foi curta demais para um diagnóstico. Fale pelo menos 2 vezes na próxima.</p><div class="row"><button class="btn primary" onclick="meetClose()">Voltar</button></div>`; Meet.active=false; return; }
+  R.innerHTML='<span class="loading">A TalKTome está analisando a reunião inteira</span>';
+  const s=await getSample(); if(!s){ R.textContent="Avaliação por IA indisponível."; return; }
+  const transcript=Meet.msgs.map(m=>`${m.who==null?"STUDENT":Meet.people[m.who].name}: ${m.text}`).join("\n");
+  try{
+    const fb=await s.json(`You are a ${L().name} speaking coach for ${learner()}. Below is a simulated video meeting (${Meet.mode==="present"?`the student PRESENTED "${Meet.theme}" and answered questions`:`the student was INVITED to discuss "${Meet.theme}"`}). STUDENT lines come from speech recognition: words that make no sense were probably mispronounced. Evaluate only the student: clarity, structure of the presentation or answers, handling of questions, grammar, vocabulary and professional terms, meeting etiquette (opening, signposting, closing).
+TRANSCRIPT:
+${transcript}
+Return ONLY JSON:
+{"score": integer 0-100, "summary_pt": "diagnóstico geral em 2-3 frases", "strengths_pt": ["1-3 pontos fortes"],
+ "improve": [{"area_pt": "...", "how_pt": "..."}],
+ "pronunciation": [{"word": "...", "heard_as": "...", "ipa": "/.../", "tip_pt": "..."}],
+ "vocabulary": [{"you_used": "...", "better": "...", "why_pt": "..."}],
+ "corrections": [{"you": "...", "better": "...", "why_pt": "..."}],
+ "phrases": ["3 frases úteis em ${L().pt} para a próxima reunião"],
+ "transcript": [{"speaker": "participant name or You", "en": "line in ${L().name}", "pt": "tradução"}]}
+Include EVERY line in transcript. At most 4 pronunciation, 4 vocabulary, 5 corrections, 3 improve.`,{modelTier:"default"});
+    const score=clamp(fb.score); const k=`${weekKey()}:meeting:${dkey(today())}`; let g=0;
+    if(!D().done[k]){ D().done[k]={score,xp:25,date:dkey(today())}; D().xp+=25; g=25; }
+    D().talks=(D().talks||0)+1;
+    const convo={id:Date.now().toString(36), date:new Date().toISOString(), mode:"meeting", meetMode:Meet.mode, persona:"Reunião", lang:PF.lang, theme:Meet.theme, score, mins:Math.max(1,Math.round((Date.now()-Meet.startedAt)/60000)), people:Meet.people.map(p=>({name:p.name,dept:p.dept})), fb};
+    (D().convos ||= []).unshift(convo); D().convos=D().convos.slice(0,40); Store.save(); renderAll();
+    Meet.active=false; R.innerHTML=convoReport(convo,g); bindSpeak(R);
+  }catch(e){ R.innerHTML=`<p>${esc(aiError(e))}</p><div class="row"><button class="btn primary" onclick="Meet.ending=false;meetEnd()">Tentar de novo</button><button class="btn ghost" onclick="meetClose()">Sair</button></div>`; }
+}
+function meetReview(id){
+  const c=(D().convos||[]).find(x=>x.id===id); if(!c) return;
+  Meet.active=false; $("#meet").hidden=false; document.body.style.overflow="hidden";
+  $("#meetResult").hidden=false; $("#meetResultIn").innerHTML=convoReport(c,null); bindSpeak($("#meetResultIn")); $("#meetResult").scrollTop=0;
+}
+$("#mbEnd").onclick=()=>{ if(Meet.active && !Meet.ending) meetEnd(); else meetClose(); };
+$("#mbMic").onclick=meetMic; $("#mbCam").onclick=meetCam;
+$("#mbCc").onclick=()=>{ Meet.cc=!Meet.cc; $("#meetCap").hidden=!Meet.cc; $("#mbCc").className="mb"+(Meet.cc?" on":""); $("#mbCc").setAttribute("aria-label",Meet.cc?"Esconder legendas":"Mostrar legendas"); };
+$("#mbDone").onclick=()=>Meet.forceDone?.();
+addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#meet").hidden && !Meet.active) meetClose(); });
 </script>
 
 </body>
