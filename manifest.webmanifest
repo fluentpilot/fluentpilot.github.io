@@ -1,13 +1,13 @@
 {
-  "name": "TalKTome · Idiomas para o trabalho",
-  "short_name": "TalKTome",
-  "description": "Curso de conversação profissional em inglês, espanhol e francês, montado a partir do seu currículo.",
+  "name": "Fluent Pilot",
+  "short_name": "Fluent Pilot",
+  "description": "Seja internacional. Pilote seu inglês: conversação para o trabalho, montada a partir do seu currículo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060c16",
-  "theme_color": "#060c16",
+  "background_color": "#ece7e2",
+  "theme_color": "#ece7e2",
   "lang": "pt-BR",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
