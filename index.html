@@ -508,7 +508,7 @@ h3 .title-pt{display:block;font-size:.875rem;font-family:var(--body)}
 </style>
 </head>
 <body>
-<script>window.TT_BUILD="mxer74ja";
+<script>window.TT_BUILD="mxerjy32";
 // If anything fails while starting, show a message instead of a blank page.
 window.addEventListener("error",function(e){ if(window.__ttStarted) return; var g=document.getElementById("gateBody"); if(g) g.innerHTML='<div class="panel gate-card"><h2>Não foi possível abrir o Fluent Pilot</h2><p>Atualize o navegador ou abra o link no Google Chrome. Se continuar, feche e abra de novo.</p><p class="hint">'+String(e.message||"").slice(0,140)+'</p></div>'; });
 </script>
@@ -3198,8 +3198,6 @@ select option{background:#fff;color:#111}
 
 /* Login screen */
 .gate{background:transparent!important;isolation:isolate}
-.gate-in::before{content:"";display:block;height:min(46vh,420px);border-radius:28px;
-  background:url("fp-hero.jpg") center 22%/cover;border:4px solid rgba(255,255,255,.85);box-shadow:var(--glass-edge)}
 .gate-brand img{content:url("fp-mark.jpg");border:2px solid #fff;box-shadow:0 6px 14px rgba(217,21,43,.3)}
 .gate-brand b{font-size:1.6rem}
 .nova-say img{content:url("fp-mark.jpg")}
@@ -3295,6 +3293,9 @@ body::before,.gate::before{
 .btn.primary::after,.mb-start::after,.seg button[aria-checked="true"]::after,.talk-dot::after,.t-vio::after,.t-pnk::after,.t-gry::after,.mt-ic::after{
   background:radial-gradient(55% 75% at 50% 100%,rgba(255,240,215,1),rgba(255,170,120,.7) 40%,rgba(255,150,100,0) 80%)!important}
 .t-cya::after,.t-gol::after,.t-grn::after,.btn.gold::after{background:radial-gradient(55% 75% at 50% 100%,rgba(255,250,220,1),rgba(255,215,140,.7) 40%,rgba(255,200,120,0) 80%)!important}
-.btn,.seg button[aria-checked="true"],.talk-dot,.t-vio,.t-cya,.t-gol,.t-grn,.t-pnk,.t-gry,.mt-ic,.mb-start{border-bottom-color:rgba(255,255,255,1)!important}</style>
+.btn,.seg button[aria-checked="true"],.talk-dot,.t-vio,.t-cya,.t-gol,.t-grn,.t-pnk,.t-gry,.mt-ic,.mb-start{border-bottom-color:rgba(255,255,255,1)!important}/* login: compact brand header, no big image */
+.gate-in{padding-top:min(8vh,56px)}
+.gate-brand{justify-content:center;flex-direction:column;text-align:center;gap:10px}
+.gate-brand img{width:76px!important;height:76px!important}</style>
 </body>
 </html>
